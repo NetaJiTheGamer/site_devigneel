@@ -1,6 +1,6 @@
 {
   "brandName": "DEVIGNEEL",
-  "logoUrl": "/assets/aistudio/logo_93deec6c.png",
+  "logoUrl": "./assets/devigneel/logo.png",
   "youtubeChannelUrl": "https://www.youtube.com/@DEVIGNEEL",
   "youtubeSubscribeUrl": "https://www.youtube.com/@DEVIGNEEL?sub_confirmation=1",
   "donationUrl": "https://buymeacoffee.com/devigneel",
@@ -60,18 +60,18 @@
       "size": "14.2 MB",
       "platform": "Windows 10 / 11",
       "license": "Freeware",
-      "icon": "/assets/aistudio/orb_e9beae10.png",
+      "icon": "./assets/devigneel/orb.png",
       "fileName": "DiscordQuestHelper-v2.4.0.zip",
       "downloadUrl": "https://www.mediafire.com/file/74m6rf0mjmtiqdl/v2.4.0_DiscordQuestHelper-Windows.rar/file",
       "tagline": "Lightweight portable Windows utility to track and manage active quests effortlessly.",
       "overview": "DiscordQuestHelper is a clean, lightweight Windows utility built by DEVIGNEEL to help you detect, monitor, and manage active quests smoothly in the background with minimal system overhead.",
       "screenshots": [
         {
-          "url": "/assets/screenshots/dqh-dashboard.svg",
+          "url": "./assets/screenshots/dqh-dashboard.svg",
           "caption": "Active Quests dashboard with automatic detection and low resource footprint."
         },
         {
-          "url": "/assets/screenshots/dqh-progress.svg",
+          "url": "./assets/screenshots/dqh-progress.svg",
           "caption": "Real-time completion progress, Windows toast alerts, and quick system tray preferences."
         }
       ],

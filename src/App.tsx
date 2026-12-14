@@ -176,7 +176,7 @@ export default function App() {
     let active = true;
     const stored = loadStoredSiteConfig();
     if (!stored) {
-      fetch("/site-config.json", { cache: "no-store" })
+      fetch("./site-config.json", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (active && data) {
@@ -1007,7 +1007,7 @@ export default function App() {
                     No screenshots added for this app yet. You can upload or link
                     screenshots from{" "}
                     <a
-                      href="/admin.html"
+                      href="./admin.html"
                       className="font-bold text-[#ef4444] underline"
                     >
                       admin.html
@@ -1304,7 +1304,7 @@ export default function App() {
                   Donate
                 </a>
                 <a
-                  href="/admin.html"
+                  href="./admin.html"
                   className="text-left text-[0.88rem] text-[#94a3b8] hover:text-white"
                 >
                   Admin Editor

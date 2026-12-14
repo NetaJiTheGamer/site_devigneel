@@ -79,11 +79,11 @@ export interface SiteConfig {
   };
 }
 
-export const SITE_CONFIG_STORAGE_KEY = "devigneel_site_config_v1";
+export const SITE_CONFIG_STORAGE_KEY = "devigneel_site_config_v2";
 
 export const SITE_ASSETS = {
-  logo: "/assets/aistudio/logo_93deec6c.png",
-  orb: "/assets/aistudio/orb_e9beae10.png",
+  logo: "./assets/devigneel/logo.png",
+  orb: "./assets/devigneel/orb.png",
 };
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -169,12 +169,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
         "DiscordQuestHelper is a clean, lightweight Windows utility built by DEVIGNEEL to help you detect, monitor, and manage active quests smoothly in the background with minimal system overhead.",
       screenshots: [
         {
-          url: "/assets/screenshots/dqh-dashboard.svg",
+          url: "./assets/screenshots/dqh-dashboard.svg",
           caption:
             "Active Quests dashboard with automatic detection and low resource footprint.",
         },
         {
-          url: "/assets/screenshots/dqh-progress.svg",
+          url: "./assets/screenshots/dqh-progress.svg",
           caption:
             "Real-time completion progress, Windows toast alerts, and quick system tray preferences.",
         },
