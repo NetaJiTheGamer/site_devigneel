@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#111214"/>
+  <!-- Centered Live Tracker & Toast Notification Showcase -->
+  <rect x="96" y="72" width="680" height="576" rx="18" fill="#1e1f22" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <text x="136" y="132" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">Real-Time Progress &amp; Telemetry</text>
+  <text x="136" y="162" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="15">Low-overhead background tracking with instant reward alerts.</text>
+
+  <!-- Big Ring Progress -->
+  <circle cx="270" cy="336" r="102" stroke="#2b2d31" stroke-width="18" fill="none"/>
+  <circle cx="270" cy="336" r="102" stroke="#23a55a" stroke-width="18" stroke-dasharray="560 640" stroke-linecap="round" fill="none" transform="rotate(-90 270 336)"/>
+  <text x="270" y="330" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">88%</text>
+  <text x="270" y="362" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">01:48 Remaining</text>
+
+  <!-- Metric Cards -->
+  <rect x="424" y="232" width="312" height="92" rx="14" fill="#2b2d31" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="448" y="264" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">MEMORY USAGE</text>
+  <text x="448" y="302" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">17.8 MB</text>
+  <text x="580" y="302" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">-30% in v2.4.0</text>
+
+  <rect x="424" y="344" width="312" height="92" rx="14" fill="#2b2d31" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="448" y="376" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CPU UTILIZATION</text>
+  <text x="448" y="414" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">0.2%</text>
+  <text x="546" y="414" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Game-Safe Mode</text>
+
+  <!-- Activity Log -->
+  <rect x="136" y="474" width="600" height="134" rx="14" fill="#151619" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="160" y="506" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">[14:20:04] Detected active video quest: Starlight Trailer</text>
+  <text x="160" y="534" fill="#4ade80" font-family="Consolas, monospace" font-size="13">[14:23:05] Quest complete — Windows toast notification sent</text>
+  <text x="160" y="562" fill="#e2e8f0" font-family="Consolas, monospace" font-size="13">[14:23:12] Tracking next quest: Arena Legends (13m / 15m)</text>
+  <text x="160" y="590" fill="#fbbf24" font-family="Consolas, monospace" font-size="13">[14:23:15] Running quietly in Windows System Tray</text>
+
+  <!-- Right Side: Desktop Toast Notification Card + Tray -->
+  <rect x="820" y="132" width="372" height="184" rx="16" fill="#1e1f22" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="820" y="132" width="372" height="4" rx="2" fill="#f59e0b"/>
+  <text x="848" y="172" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">WINDOWS TOAST NOTIFICATION</text>
+  <text x="848" y="206" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">Quest Reward Ready!</text>
+  <text x="848" y="234" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14">Starlight Trailer quest finished (100%).</text>
+  <rect x="848" y="256" width="160" height="38" rx="9" fill="#23a55a"/>
+  <text x="880" y="280" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Open Reward</text>
+  <rect x="1020" y="256" width="144" height="38" rx="9" fill="#2b2d31"/>
+  <text x="1064" y="280" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Dismiss</text>
+
+  <!-- Tray Settings Card -->
+  <rect x="820" y="352" width="372" height="296" rx="16" fill="#1e1f22" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="848" y="394" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">Quick Preferences</text>
+
+  <text x="848" y="446" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Minimize to System Tray</text>
+  <rect x="1114" y="428" width="50" height="26" rx="13" fill="#23a55a"/>
+  <circle cx="1150" cy="441" r="10" fill="#ffffff"/>
+
+  <text x="848" y="502" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Auto-Detect New Quests</text>
+  <rect x="1114" y="484" width="50" height="26" rx="13" fill="#23a55a"/>
+  <circle cx="1150" cy="497" r="10" fill="#ffffff"/>
+
+  <text x="848" y="558" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Completion Toast Alerts</text>
+  <rect x="1114" y="540" width="50" height="26" rx="13" fill="#23a55a"/>
+  <circle cx="1150" cy="553" r="10" fill="#ffffff"/>
+
+  <text x="848" y="614" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">High-DPI Windows 11 Scaling Enabled</text>
+</svg>

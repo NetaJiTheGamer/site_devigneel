@@ -1,0 +1,6 @@
+{
+  "name": "DEVIGNEEL",
+  "description": "DEVIGNEEL — Lightweight, clean, and reliable desktop utilities and software tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
