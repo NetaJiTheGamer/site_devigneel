@@ -1008,15 +1008,7 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="rounded-[12px] border border-dashed border-white/[0.12] bg-[#1e1f22]/60 px-5 py-7 text-center text-[0.9rem] text-[#94a3b8]">
-                    No screenshots added for this app yet. You can upload or link
-                    screenshots from{" "}
-                    <a
-                      href="./admin.html"
-                      className="font-bold text-[#ef4444] underline"
-                    >
-                      admin.html
-                    </a>
-                    .
+                    No screenshots available for this app yet.
                   </div>
                 )}
               </div>
@@ -1306,12 +1298,6 @@ export default function App() {
                   className="text-left text-[0.88rem] text-[#94a3b8] hover:text-white"
                 >
                   Donate
-                </a>
-                <a
-                  href="./admin.html"
-                  className="text-left text-[0.88rem] text-[#94a3b8] hover:text-white"
-                >
-                  Admin Editor
                 </a>
               </div>
             </div>
