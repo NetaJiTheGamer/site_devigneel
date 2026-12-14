@@ -181,6 +181,8 @@
     .icon-btn {
       width: 38px;
       height: 38px;
+      padding: 0;
+      line-height: 1;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -189,6 +191,16 @@
       align-items: center;
       justify-content: center;
       transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .icon-btn svg,
+    .page-close-btn svg,
+    .lightbox-nav svg,
+    .highlight-icon svg,
+    .faq-chevron svg,
+    .shot-expand svg {
+      display: block;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -358,12 +370,12 @@
     .page-close-btn {
       width: 38px;
       height: 38px;
+      padding: 0;
+      line-height: 1;
       border-radius: 50%;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-body);
-      font-size: 1.05rem;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -444,26 +456,31 @@
     /* Home View */
     .donation-banner {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.16), rgba(245, 158, 11, 0.14));
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-lg);
-      padding: 18px 22px;
+      padding: 22px 24px;
       margin-bottom: 44px;
     }
 
+    .donation-banner-text {
+      max-width: 680px;
+    }
+
     .donation-banner-text h2 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--gold-bright);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .donation-banner-text p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-body);
     }
 
@@ -582,9 +599,15 @@
     }
 
     .faq-chevron {
-      font-size: 1.1rem;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
       color: var(--text-muted);
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     .faq-item.open .faq-chevron {
@@ -838,6 +861,7 @@
       position: absolute;
       right: 10px;
       bottom: 10px;
+      pointer-events: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1358,31 +1382,39 @@
       align-items: center;
       justify-content: center;
       background: #111214;
+      min-height: 240px;
       max-height: 75vh;
     }
 
     .lightbox-stage img {
+      position: relative;
+      z-index: 1;
       max-height: 75vh;
       width: 100%;
       object-fit: contain;
       display: block;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .lightbox-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      z-index: 20;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      line-height: 1;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(17, 18, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      font-size: 1.35rem;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
     .lightbox-nav:hover {
@@ -1390,8 +1422,12 @@
       border-color: var(--crimson);
     }
 
-    .lightbox-prev { left: 12px; }
-    .lightbox-next { right: 12px; }
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .lightbox-prev { left: 14px; }
+    .lightbox-next { right: 14px; }
 
     .lightbox-caption {
       padding: 12px 18px;
@@ -1634,7 +1670,9 @@
           spellcheck="false"
         />
         <button type="button" id="clear-search-btn" class="search-clear-btn">Clear</button>
-        <button type="button" id="close-search-btn" class="page-close-btn" aria-label="Close Search" title="Close">&#10005;</button>
+        <button type="button" id="close-search-btn" class="page-close-btn" aria-label="Close Search" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <div id="search-results" class="search-results-wrap" aria-live="polite"></div>
     </div>
@@ -1648,12 +1686,18 @@
           <span id="lb-app-name">App</span>
           <span id="lb-counter" class="lightbox-counter">1 / 1</span>
         </div>
-        <button type="button" id="lb-close-btn" class="page-close-btn" aria-label="Close Preview" title="Close">&#10005;</button>
+        <button type="button" id="lb-close-btn" class="page-close-btn" aria-label="Close Preview" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
-      <div class="lightbox-stage">
-        <button type="button" id="lb-prev-btn" class="lightbox-nav lightbox-prev" aria-label="Previous Screenshot">&#8249;</button>
+      <div id="lb-stage" class="lightbox-stage">
+        <button type="button" id="lb-prev-btn" class="lightbox-nav lightbox-prev" aria-label="Previous Screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
         <img id="lb-img" src="" alt="Screenshot Preview" />
-        <button type="button" id="lb-next-btn" class="lightbox-nav lightbox-next" aria-label="Next Screenshot">&#8250;</button>
+        <button type="button" id="lb-next-btn" class="lightbox-nav lightbox-next" aria-label="Next Screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>
       <div id="lb-caption" class="lightbox-caption"></div>
     </div>
@@ -1908,12 +1952,20 @@
         return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
       }
 
+      var CLOSE_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      var PLUS_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+      var EXPAND_ICON_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+
       function syncChrome() {
         document.title = (CONFIG.brandName || "DEVIGNEEL") + " — Official Software & Utilities";
         var brandLogo = document.getElementById("header-brand-logo");
         var brandName = document.getElementById("header-brand-name");
         if (brandLogo) {
+          brandLogo.removeAttribute("data-orig-src");
           brandLogo.removeAttribute("data-tried-public");
+          brandLogo.onerror = function () {
+            handleImgFallback(this, "https://placehold.co/80x80/111214/dc2626?text=DI");
+          };
           brandLogo.src = CONFIG.logoUrl || "./assets/devigneel/logo.png";
           brandLogo.alt = (CONFIG.brandName || "DEVIGNEEL") + " Logo";
         }
@@ -1987,7 +2039,7 @@
               '<div class="faq-item">' +
                 '<button type="button" class="faq-question" data-faq>' +
                   '<span>' + escapeHtml(faq.question) + '</span>' +
-                  '<span class="faq-chevron">+</span>' +
+                  '<span class="faq-chevron" aria-hidden="true">' + PLUS_ICON_SVG + '</span>' +
                 '</button>' +
                 '<div class="faq-answer">' + escapeHtml(faq.answer) + '</div>' +
               '</div>';
@@ -2004,7 +2056,7 @@
         var html =
           '<div class="page-header-row">' +
             '<div><h1>' + escapeHtml(d.title || "Downloads") + '</h1><p>' + escapeHtml(d.subtitle || "") + '</p></div>' +
-            '<button type="button" class="page-close-btn" data-nav="home" aria-label="Close Downloads" title="Close">&#10005;</button>' +
+            '<button type="button" class="page-close-btn" data-nav="home" aria-label="Close Downloads" title="Close">' + CLOSE_ICON_SVG + '</button>' +
           '</div>' +
           '<div class="apps-grid">';
 
@@ -2053,7 +2105,7 @@
           '<div class="prose-container">' +
             '<div class="page-header-row">' +
               '<div><h1>' + escapeHtml(page.title) + '</h1><p>' + escapeHtml(page.subtitle) + '</p></div>' +
-              '<button type="button" class="page-close-btn" data-nav="home" aria-label="Close" title="Close">&#10005;</button>' +
+              '<button type="button" class="page-close-btn" data-nav="home" aria-label="Close" title="Close">' + CLOSE_ICON_SVG + '</button>' +
             '</div>';
 
         (page.sections || []).forEach(function (sec) {
@@ -2087,7 +2139,7 @@
               '<figure class="shot-card">' +
                 '<button type="button" class="shot-btn" data-shot-idx="' + idx + '" aria-label="View screenshot ' + (idx + 1) + '">' +
                   '<img src="' + escapeHtml(shot.url) + '" alt="' + escapeHtml(shot.caption || (app.name + ' Screenshot ' + (idx + 1))) + '" onerror="handleImgFallback(this, \'https://placehold.co/800x450/1e1f22/94a3b8?text=Screenshot+Unavailable\')" />' +
-                  '<span class="shot-expand">Expand</span>' +
+                  '<span class="shot-expand">' + EXPAND_ICON_SVG + '<span>Expand</span></span>' +
                 '</button>' +
                 (shot.caption ? '<figcaption class="shot-caption">' + escapeHtml(shot.caption) + '</figcaption>' : '') +
               '</figure>';
@@ -2100,7 +2152,7 @@
         var html =
           '<div class="details-container">' +
             '<div class="close-row-right">' +
-              '<button type="button" class="page-close-btn" data-nav="downloads" aria-label="Close App Details" title="Close">&#10005;</button>' +
+              '<button type="button" class="page-close-btn" data-nav="downloads" aria-label="Close App Details" title="Close">' + CLOSE_ICON_SVG + '</button>' +
             '</div>' +
             '<div class="details-hero">' +
               '<img src="' + escapeHtml(app.icon) + '" alt="' + escapeHtml(app.name) + ' Icon" class="details-icon" onerror="handleImgFallback(this, \'https://placehold.co/96x96/111214/dc2626?text=APP\')" />' +
@@ -2163,7 +2215,7 @@
         document.getElementById("view-unlock").innerHTML =
           '<div class="unlock-container">' +
             '<div class="close-row-right">' +
-              '<button type="button" id="unlock-close-btn" class="page-close-btn" aria-label="Close Unlock Screen" title="Close">&#10005;</button>' +
+              '<button type="button" id="unlock-close-btn" class="page-close-btn" aria-label="Close Unlock Screen" title="Close">' + CLOSE_ICON_SVG + '</button>' +
             '</div>' +
             '<div class="unlock-card">' +
               '<div class="unlock-header">' +
@@ -2236,10 +2288,10 @@
         });
 
         document.getElementById("btn-download-final").addEventListener("click", function () {
-          if (unlockState !== "unlocked") return;
+          if (unlockState !== "unlocked" || !app.downloadUrl || app.downloadUrl === "#") return;
           var a = document.createElement("a");
           a.href = app.downloadUrl;
-          a.setAttribute("download", app.fileName);
+          a.setAttribute("download", app.fileName || "download.zip");
           a.setAttribute("target", "_blank");
           a.setAttribute("rel", "noopener noreferrer");
           document.body.appendChild(a);
@@ -2271,10 +2323,18 @@
         }
       }
 
+      function syncBodyScroll() {
+        var anyModalOpen =
+          (searchPopup && searchPopup.classList.contains("open")) ||
+          (lightboxPopup && lightboxPopup.classList.contains("open"));
+        document.body.style.overflow = anyModalOpen ? "hidden" : "";
+      }
+
       function closeSearchPopup() {
         if (!searchPopup) return;
         searchPopup.classList.remove("open");
         searchPopup.setAttribute("aria-hidden", "true");
+        syncBodyScroll();
       }
 
       function closeLightbox() {
@@ -2282,23 +2342,26 @@
         lightboxPopup.classList.remove("open");
         lightboxPopup.setAttribute("aria-hidden", "true");
         lightboxIndex = -1;
+        syncBodyScroll();
       }
 
       function openLightbox(idx) {
-        if (!currentApp || !currentApp.screenshots || !currentApp.screenshots[idx]) return;
-        lightboxIndex = idx;
-        var shot = currentApp.screenshots[idx];
+        if (!currentApp || !Array.isArray(currentApp.screenshots) || !currentApp.screenshots.length) return;
         var total = currentApp.screenshots.length;
+        var safeIdx = ((idx % total) + total) % total;
+        lightboxIndex = safeIdx;
+        var shot = currentApp.screenshots[safeIdx];
 
         document.getElementById("lb-app-name").textContent = currentApp.name;
-        document.getElementById("lb-counter").textContent = (idx + 1) + " / " + total;
+        document.getElementById("lb-counter").textContent = (safeIdx + 1) + " / " + total;
         var lbImg = document.getElementById("lb-img");
+        lbImg.removeAttribute("data-orig-src");
         lbImg.removeAttribute("data-tried-public");
-        lbImg.src = shot.url;
-        lbImg.alt = shot.caption || (currentApp.name + " Screenshot " + (idx + 1));
         lbImg.onerror = function () {
           handleImgFallback(this, "https://placehold.co/800x450/1e1f22/94a3b8?text=Screenshot+Unavailable");
         };
+        lbImg.src = shot.url;
+        lbImg.alt = shot.caption || (currentApp.name + " Screenshot " + (safeIdx + 1));
 
         var cap = document.getElementById("lb-caption");
         cap.textContent = shot.caption || "";
@@ -2309,11 +2372,15 @@
 
         lightboxPopup.classList.add("open");
         lightboxPopup.setAttribute("aria-hidden", "false");
+        syncBodyScroll();
       }
 
       function navigateTo(viewName) {
         var target = document.getElementById("view-" + viewName);
         if (!target) return;
+        if (currentView === "unlock" && viewName !== "unlock") {
+          clearInterval(unlockTimer);
+        }
         currentView = viewName;
         closeMobileDrawer();
         closeSearchPopup();
@@ -2470,6 +2537,7 @@
         closeMobileDrawer();
         searchPopup.classList.add("open");
         searchPopup.setAttribute("aria-hidden", "false");
+        syncBodyScroll();
         renderSearchResults(searchInput.value);
         searchInput.focus();
       });
@@ -2487,26 +2555,49 @@
         if (e.target === searchPopup) closeSearchPopup();
       });
 
-      document.getElementById("lb-close-btn").addEventListener("click", closeLightbox);
+      document.getElementById("lb-close-btn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeLightbox();
+      });
       lightboxPopup.addEventListener("click", function (e) {
         if (e.target === lightboxPopup) closeLightbox();
       });
-      document.getElementById("lb-prev-btn").addEventListener("click", function () {
-        if (currentApp && currentApp.screenshots && currentApp.screenshots.length) {
-          openLightbox((lightboxIndex - 1 + currentApp.screenshots.length) % currentApp.screenshots.length);
+      document.getElementById("lb-prev-btn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (currentApp && currentApp.screenshots && currentApp.screenshots.length > 1) {
+          openLightbox(lightboxIndex - 1);
         }
       });
-      document.getElementById("lb-next-btn").addEventListener("click", function () {
-        if (currentApp && currentApp.screenshots && currentApp.screenshots.length) {
-          openLightbox((lightboxIndex + 1) % currentApp.screenshots.length);
+      document.getElementById("lb-next-btn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (currentApp && currentApp.screenshots && currentApp.screenshots.length > 1) {
+          openLightbox(lightboxIndex + 1);
         }
       });
 
+      var touchStartX = null;
+      var lbStage = document.getElementById("lb-stage");
+      if (lbStage) {
+        lbStage.addEventListener("touchstart", function (e) {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        lbStage.addEventListener("touchend", function (e) {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 45 && currentApp && currentApp.screenshots && currentApp.screenshots.length > 1) {
+            openLightbox(dx < 0 ? lightboxIndex + 1 : lightboxIndex - 1);
+          }
+        }, { passive: true });
+      }
+
       document.addEventListener("keydown", function (e) {
-        if (lightboxPopup.classList.contains("open") && currentApp && currentApp.screenshots && currentApp.screenshots.length) {
+        if (lightboxPopup.classList.contains("open")) {
           if (e.key === "Escape") { closeLightbox(); return; }
-          if (e.key === "ArrowRight") { openLightbox((lightboxIndex + 1) % currentApp.screenshots.length); return; }
-          if (e.key === "ArrowLeft") { openLightbox((lightboxIndex - 1 + currentApp.screenshots.length) % currentApp.screenshots.length); return; }
+          if (currentApp && currentApp.screenshots && currentApp.screenshots.length > 1) {
+            if (e.key === "ArrowRight") { openLightbox(lightboxIndex + 1); return; }
+            if (e.key === "ArrowLeft") { openLightbox(lightboxIndex - 1); return; }
+          }
         }
         if (e.key === "Escape" && searchPopup.classList.contains("open")) {
           closeSearchPopup();

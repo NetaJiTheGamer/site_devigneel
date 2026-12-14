@@ -260,6 +260,9 @@ export default function App() {
   }, [searchOpen]);
 
   const navigateTo = (view: ViewName) => {
+    if (view !== "unlock") {
+      clearUnlockTimer();
+    }
     setMobileMenuOpen(false);
     setSearchOpen(false);
     setLightboxIndex(null);
@@ -425,9 +428,9 @@ export default function App() {
               onClick={() => navigateTo("home")}
               aria-label={`Close ${page.title}`}
               title="Close"
-              className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] text-[1.05rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+              className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
             >
-              &#10005;
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
             </button>
           </div>
 
@@ -661,12 +664,12 @@ export default function App() {
           <section className="animate-view-fade">
             {/* Top Donation Banner */}
             {config.home.showDonationBanner && (
-              <div className="mb-11 flex flex-wrap items-center justify-between gap-[18px] rounded-[14px] border border-[rgba(245,158,11,0.35)] bg-[linear-gradient(135deg,rgba(220,38,38,0.16),rgba(245,158,11,0.14))] px-[22px] py-[18px]">
-                <div>
-                  <h2 className="mb-1 text-[1.05rem] font-extrabold text-[#fbbf24]">
+              <div className="mb-11 flex flex-col items-center justify-center gap-3.5 rounded-[14px] border border-[rgba(245,158,11,0.35)] bg-[linear-gradient(135deg,rgba(220,38,38,0.16),rgba(245,158,11,0.14))] px-6 py-[22px] text-center">
+                <div className="max-w-[680px]">
+                  <h2 className="mb-1.5 text-[1.08rem] font-extrabold text-[#fbbf24]">
                     {config.home.donationBannerTitle}
                   </h2>
-                  <p className="text-[0.9rem] text-[#e2e8f0]">
+                  <p className="text-[0.92rem] text-[#e2e8f0]">
                     {config.home.donationBannerText}
                   </p>
                 </div>
@@ -754,13 +757,14 @@ export default function App() {
                         >
                           <span>{item.question}</span>
                           <span
-                            className={`text-[1.1rem] transition-transform duration-200 ${
+                            aria-hidden="true"
+                            className={`inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center leading-none transition-transform duration-200 ${
                               isOpen
                                 ? "rotate-45 text-[#ef4444]"
                                 : "text-[#94a3b8]"
                             }`}
                           >
-                            +
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="block shrink-0"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                           </span>
                         </button>
                         {isOpen && (
@@ -794,9 +798,9 @@ export default function App() {
                 onClick={() => navigateTo("home")}
                 aria-label="Close Downloads"
                 title="Close"
-                className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] text-[1.05rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+                className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
               >
-                &#10005;
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
               </button>
             </div>
 
@@ -884,9 +888,9 @@ export default function App() {
                   onClick={() => navigateTo("downloads")}
                   aria-label="Close App Details"
                   title="Close"
-                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] text-[1.05rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
                 >
-                  &#10005;
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
 
@@ -1124,9 +1128,9 @@ export default function App() {
                   onClick={handleCloseUnlock}
                   aria-label="Close Unlock Screen"
                   title="Close"
-                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] text-[1.05rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
                 >
-                  &#10005;
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
 
@@ -1375,26 +1379,27 @@ export default function App() {
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close Screenshot Preview"
                   title="Close"
-                  className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/[0.08] bg-[#1e1f22] text-[0.95rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+                  className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#1e1f22] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
                 >
-                  &#10005;
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
 
-              <div className="relative flex max-h-[75vh] items-center justify-center bg-[#111214]">
+              <div className="relative flex min-h-[240px] max-h-[75vh] items-center justify-center bg-[#111214]">
                 {currentApp.screenshots.length > 1 && (
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={(e) => {
+                      e.stopPropagation();
                       setLightboxIndex(
                         (lightboxIndex - 1 + currentApp.screenshots.length) %
                           currentApp.screenshots.length
-                      )
-                    }
+                      );
+                    }}
                     aria-label="Previous screenshot"
-                    className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.15] bg-black/65 text-lg font-bold text-white transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]"
+                    className="absolute top-1/2 left-3.5 z-20 inline-flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-white/[0.22] bg-[#111214]/80 p-0 leading-none text-white shadow-lg transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]"
                   >
-                    &#8249;
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><polyline points="15 18 9 12 15 6" /></svg>
                   </button>
                 )}
 
@@ -1404,21 +1409,22 @@ export default function App() {
                     currentApp.screenshots[lightboxIndex].caption ||
                     `${currentApp.name} Screenshot ${lightboxIndex + 1}`
                   }
-                  className="max-h-[75vh] w-full object-contain"
+                  className="relative z-[1] max-h-[75vh] w-full object-contain"
                 />
 
                 {currentApp.screenshots.length > 1 && (
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={(e) => {
+                      e.stopPropagation();
                       setLightboxIndex(
                         (lightboxIndex + 1) % currentApp.screenshots.length
-                      )
-                    }
+                      );
+                    }}
                     aria-label="Next screenshot"
-                    className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.15] bg-black/65 text-lg font-bold text-white transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]"
+                    className="absolute top-1/2 right-3.5 z-20 inline-flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-white/[0.22] bg-[#111214]/80 p-0 leading-none text-white shadow-lg transition-colors hover:border-[#dc2626] hover:bg-[#dc2626]"
                   >
-                    &#8250;
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><polyline points="9 18 15 12 9 6" /></svg>
                   </button>
                 )}
               </div>
@@ -1489,9 +1495,9 @@ export default function App() {
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close Search"
                 title="Close"
-                className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] text-[1.05rem] font-bold text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
+                className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-[#2b2d31] p-0 leading-none text-[#e2e8f0] transition-colors hover:border-[#dc2626] hover:bg-[#dc2626] hover:text-white"
               >
-                &#10005;
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block shrink-0"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
               </button>
             </div>
 
